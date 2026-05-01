@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+</head>
+<body>
+<h1>Tasklar</h1>
+{% for task in tasks %}
+    <p style="color: {%if task.status=='done' %}green{% else %}black{% endif %};">
+        {% if task.status == 'done' %}
+        {% else %}
+            {{ task.title }}
+        {% endif %}
+        ({{ task.status }})
+        <a href="/update/ {{ task.id }}">✅</a>
+        <a href="/delete/ {{ task.id }}">❌</a>
+        </p>
+{% endfor %}
+    <br>
+            <a href="/">Orqaga</a>
+    </body>
+</html>
